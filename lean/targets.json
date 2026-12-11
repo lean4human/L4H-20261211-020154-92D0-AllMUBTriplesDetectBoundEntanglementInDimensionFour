@@ -24,6 +24,30 @@
           "value": "本题考察在局部维数四时，是否每组三个两两相互无偏基都能通过适当的循环移位检测某个部分转置正半定纠缠态。命题 2 给出可延拓与不可延拓各一例，作者进一步询问这一检测能力是否覆盖全部三基族。"
         }
       },
+      "review": {
+        "boundary_cases": "The witness definition admits all residues, including zero and the half-period shift. Theorem 1 has narrower sufficient hypotheses and does not cover this basis count. Zero eigenvalues are allowed in the state and its partial transpose. The expectation must be strictly negative.",
+        "correspondence": {
+          "conclusion": "Each such triple admits a cyclic shift and a density matrix that has positive partial transpose and strictly negative expectation of the corresponding witness.",
+          "correspondence": "The Lean proposition expresses the same order of quantifiers. Its diagonal single-entry matrices encode the shifted computational projectors, and its other terms use the conjugate of the projector on the second factor.",
+          "definitions": "Sections I and II give pairwise unbiasedness, partial transpose in the canonical basis, and the shifted witness with the separable-state upper bound. The local dimension and basis count specialize the witness coefficient to three halves.",
+          "hypotheses": "The three matrices have orthonormal columns. The first is the computational basis, and all cross-basis squared overlaps are one quarter.",
+          "reviewer": "site-review-Sb8VaOmLFkoVUCeeDyCroLjoWySfVs5347nAu81j7dM",
+          "scope": "This is the universal dimension-four question. Proposition 2 proves two positive examples, Theorem 1 concerns strictly more bases under its shift hypotheses, and Conjecture 1 addresses the separate exact minimum across powers of two.",
+          "source_statement": "The opening paragraph of Section VIII on page seven of arXiv version two asks whether all triples in dimension four suffice to detect bound entanglement."
+        },
+        "dependencies": "The target imports Mathlib and defines positivity, the partial transpose and the witness within the proposition. The paper’s separable-state bound explains why a negative witness expectation detects entanglement.",
+        "domains": "The ordered triple consists of complex matrices with four rows and four columns. The shift is chosen in the four residue classes and state operators have sixteen row and column indices.",
+        "evidence": {
+          "audit_sha256": "3e788b717d04d6eab31b97b14bebe7bd4fde32b2a7c4d782fa3b45ddc1a5eff5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2b06f5bc53de8f48835817db72143dd7fc639e6d6a62acd7bb28b556bc91a44"
+        },
+        "nonvacuity": "Both of the Section VIII examples meet the antecedents. The normalized identity also shows that the state feasibility conditions alone have an instance. Strict witness negativity is the extra requirement.",
+        "preparer": "site-publication-5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
+        "reviewer": "site-review-Sb8VaOmLFkoVUCeeDyCroLjoWySfVs5347nAu81j7dM",
+        "source_sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7",
+        "target_digest": "58ce0b7fede55b3ae3f92d43c071c9c71c9f5b5b763c1fdb8c726f380ede946b"
+      },
       "source": {
         "authors": [
           "Joonwoo Bae",
@@ -38,7 +62,7 @@
         "revision": "5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
         "sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "58ce0b7fede55b3ae3f92d43c071c9c71c9f5b5b763c1fdb8c726f380ede946b"
     }
   }

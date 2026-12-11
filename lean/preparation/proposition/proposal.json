@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every triple $\\mathcal M_3=(B_0,B_1,B_2)$ of pairwise mutually unbiased orthonormal bases of $\\mathbb C^4$, with $B_0$ the computational basis as in the paper, does there exist a shift $s\\in\\mathbb Z/4\\mathbb Z$ and a density matrix $\\rho$ on $\\mathbb C^4\\otimes\\mathbb C^4$ such that\n$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{and}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\nHere $\\Gamma$ is partial transposition on the second subsystem. The paper's separable-state bound implies that a state detected in this way is entangled.",
+      "id": "every-triple-and-existence",
+      "lean_fragment": "  ∀ bases : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n    (∀ a, bases a ∈ Matrix.unitaryGroup (Fin 4) ℂ) →\n    bases 0 = 1 →\n    (∀ a b : Fin 3, a ≠ b → ∀ i j : Fin 4,\n      ‖(Matrix.conjTranspose (bases a) * bases b) i j‖ ^ 2 = (1 / 4 : ℝ)) →\n    ∃ (s : Fin 4) (ρ : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n      positiveSemidefinite ρ ∧ Matrix.trace ρ = (1 : ℂ) ∧\n      positiveSemidefinite (partialTranspose ρ) ∧\n      (Matrix.trace (witness bases s * ρ)).re < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_0=(e_0,e_1,e_2,e_3)$ be the standard basis and write $B_a=(u_{a,0},u_{a,1},u_{a,2},u_{a,3})$ for each basis, with $u_{0,i}=e_i$. Each basis is orthonormal, and $|\\langle u_{a,i},u_{b,j}\\rangle|^2=1/4$ for all distinct $a,b\\in\\{0,1,2\\}$ and all $i,j\\in\\{0,1,2,3\\}$.",
+      "id": "basis-and-unbiasedness",
+      "lean_fragment": "  ∀ bases : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n    (∀ a, bases a ∈ Matrix.unitaryGroup (Fin 4) ℂ) →\n    bases 0 = 1 →\n    (∀ a b : Fin 3, a ≠ b → ∀ i j : Fin 4,\n      ‖(Matrix.conjTranspose (bases a) * bases b) i j‖ ^ 2 = (1 / 4 : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $E_\\ell=e_\\ell e_\\ell^\\dagger$ and $P_{a,i}=u_{a,i}u_{a,i}^\\dagger$. The witness is the partial transpose of the operator in Equation (4).\n$$\nW^\\Gamma(\\mathcal M_3,s)=\n\\frac32 I_{16}\n-\\sum_{\\ell=0}^3 E_\\ell\\otimes E_{\\ell+s}\n-\\sum_{a=1}^2\\sum_{i=0}^3 P_{a,i}\\otimes\\overline{P_{a,i}}.\n$$\nThe index $\\ell+s$ is taken modulo four, and the bar denotes entrywise complex conjugation in the computational basis. A density matrix satisfies $\\rho=\\rho^\\dagger\\succeq 0$ and $\\operatorname{tr}\\rho=1$. Its partial transpose is given by $(\\rho^\\Gamma)_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}$. The witness and state are Hermitian, so their product has real trace.",
+      "id": "shifted-partially-transposed-witness",
+      "lean_fragment": "  let witness := fun (bases : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ) (s : Fin 4) =>\n    let shifted := Finset.sum Finset.univ (fun i : Fin 4 =>\n      Matrix.single (i, i + s) (i, i + s) (1 : ℂ))\n    let unshifted := Finset.sum\n      ((Finset.univ : Finset (Fin 3)).filter (fun a => a ≠ 0)) (fun a =>\n        Finset.sum Finset.univ (fun i : Fin 4 =>\n          let column := fun x : Fin 4 => bases a x i\n          let projector := Matrix.vecMulVec column (star column)\n          Matrix.kronecker projector (projector.map (star : ℂ → ℂ))))\n    (3 / 2 : ℂ) • (1 : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) -\n      shifted - unshifted",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $\\ell+s$ is taken modulo four, and the bar denotes entrywise complex conjugation in the computational basis. A density matrix satisfies $\\rho=\\rho^\\dagger\\succeq 0$ and $\\operatorname{tr}\\rho=1$. Its partial transpose is given by $(\\rho^\\Gamma)_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}$. The witness and state are Hermitian, so their product has real trace.",
+      "id": "hermitian-positive-semidefinite-matrices",
+      "lean_fragment": "  let positiveSemidefinite := fun\n      (A : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) =>\n    Matrix.conjTranspose A = A ∧\n      ∀ v : Fin 4 × Fin 4 → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun p =>\n          Finset.sum Finset.univ (fun q => star (v p) * A p q * v q))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $\\ell+s$ is taken modulo four, and the bar denotes entrywise complex conjugation in the computational basis. A density matrix satisfies $\\rho=\\rho^\\dagger\\succeq 0$ and $\\operatorname{tr}\\rho=1$. Its partial transpose is given by $(\\rho^\\Gamma)_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}$. The witness and state are Hermitian, so their product has real trace.",
+      "id": "unit-trace-density",
+      "lean_fragment": "    ∃ (s : Fin 4) (ρ : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n      positiveSemidefinite ρ ∧ Matrix.trace ρ = (1 : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $\\ell+s$ is taken modulo four, and the bar denotes entrywise complex conjugation in the computational basis. A density matrix satisfies $\\rho=\\rho^\\dagger\\succeq 0$ and $\\operatorname{tr}\\rho=1$. Its partial transpose is given by $(\\rho^\\Gamma)_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}$. The witness and state are Hermitian, so their product has real trace.",
+      "id": "second-subsystem-partial-transpose",
+      "lean_fragment": "  let partialTranspose := fun\n      (A : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) =>\n    (fun p q => A (p.1, q.2) (q.1, p.2) :\n      Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{and}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\nHere $\\Gamma$ is partial transposition on the second subsystem. The paper's separable-state bound implies that a state detected in this way is entangled.",
+      "id": "strict-negative-expectation",
+      "lean_fragment": "    ∃ (s : Fin 4) (ρ : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n      positiveSemidefinite ρ ∧ Matrix.trace ρ = (1 : ℂ) ∧\n      positiveSemidefinite (partialTranspose ρ) ∧\n      (Matrix.trace (witness bases s * ρ)).re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a density matrix with positive partial transpose and a strictly negative expectation of the paper’s shifted witness for each admissible triple in dimension four.",
+      "credit": "Joonwoo Bae, Anindita Bera, Dariusz Chruściński, Beatrix C. Hiesmayr and Daniel McNulty posed this question in Section VIII. Their Proposition 2 proves detection for one extendible triple and one unextendible triple.",
+      "motivation": "The paper finds that some triples of mutually unbiased bases can detect bound entanglement in local dimension four. The question asks whether every triple can detect such a state, with a cyclic shift chosen for that triple.",
+      "statement": "For every triple $\\mathcal M_3=(B_0,B_1,B_2)$ of pairwise mutually unbiased orthonormal bases of $\\mathbb C^4$, with $B_0$ the computational basis as in the paper, does there exist a shift $s\\in\\mathbb Z/4\\mathbb Z$ and a density matrix $\\rho$ on $\\mathbb C^4\\otimes\\mathbb C^4$ such that\n$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{and}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\nHere $\\Gamma$ is partial transposition on the second subsystem. The paper's separable-state bound implies that a state detected in this way is entangled.",
+      "title": "Can every triple of mutually unbiased bases in dimension four detect bound entanglement?"
+    },
+    "zh": {
+      "contribution": "形式化要求对四维中每个满足假设的三基族，选取一个循环移位和一个部分转置正半定的密度矩阵，使论文定义的移位见证在该态上的期望严格为负。",
+      "credit": "Joonwoo Bae、Anindita Bera、Dariusz Chruściński、Beatrix C. Hiesmayr 和 Daniel McNulty 在第八节提出此问。他们在命题二分别证明一个可延拓三基族和一个不可延拓三基族能够检测束缚纠缠。",
+      "motivation": "论文发现，局部维数为四时，有些相互无偏三基族可以检测束缚纠缠。作者进一步问，是否每个三基族都可通过为其选取适当的循环移位来检测这样的态。",
+      "statement": "按照原文的约定，令 $B_0$ 为计算基。对 $\\mathbb C^4$ 中每一组三个两两相互无偏的标准正交基 $\\mathcal M_3=(B_0,B_1,B_2)$，是否都存在移位 $s\\in\\mathbb Z/4\\mathbb Z$ 和 $\\mathbb C^4\\otimes\\mathbb C^4$ 上的密度矩阵 $\\rho$，使得\n$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{且}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\n这里 $\\Gamma$ 表示对第二个子系统作部分转置。由原文给出的可分态界，这样检出的态必为纠缠态。",
+      "title": "四维空间中的每组三个相互无偏基都能检测束缚纠缠吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020154-92D0-AllMUBTriplesDetectBoundEntanglementInDimensionFour",
+  "review_scope": {
+    "boundary_cases": "The witness definition admits all residues, including zero and the half-period shift. Theorem 1 has narrower sufficient hypotheses and does not cover this basis count. Zero eigenvalues are allowed in the state and its partial transpose. The expectation must be strictly negative.",
+    "correspondence": {
+      "conclusion": "Each such triple admits a cyclic shift and a density matrix that has positive partial transpose and strictly negative expectation of the corresponding witness.",
+      "correspondence": "The Lean proposition expresses the same order of quantifiers. Its diagonal single-entry matrices encode the shifted computational projectors, and its other terms use the conjugate of the projector on the second factor.",
+      "definitions": "Sections I and II give pairwise unbiasedness, partial transpose in the canonical basis, and the shifted witness with the separable-state upper bound. The local dimension and basis count specialize the witness coefficient to three halves.",
+      "hypotheses": "The three matrices have orthonormal columns. The first is the computational basis, and all cross-basis squared overlaps are one quarter.",
+      "reviewer": "site-review-Sb8VaOmLFkoVUCeeDyCroLjoWySfVs5347nAu81j7dM",
+      "scope": "This is the universal dimension-four question. Proposition 2 proves two positive examples, Theorem 1 concerns strictly more bases under its shift hypotheses, and Conjecture 1 addresses the separate exact minimum across powers of two.",
+      "source_statement": "The opening paragraph of Section VIII on page seven of arXiv version two asks whether all triples in dimension four suffice to detect bound entanglement."
+    },
+    "dependencies": "The target imports Mathlib and defines positivity, the partial transpose and the witness within the proposition. The paper’s separable-state bound explains why a negative witness expectation detects entanglement.",
+    "domains": "The ordered triple consists of complex matrices with four rows and four columns. The shift is chosen in the four residue classes and state operators have sixteen row and column indices.",
+    "nonvacuity": "Both of the Section VIII examples meet the antecedents. The normalized identity also shows that the state feasibility conditions alone have an instance. Strict witness negativity is the extra requirement.",
+    "preparer": "site-publication-5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
+    "reviewer": "site-review-Sb8VaOmLFkoVUCeeDyCroLjoWySfVs5347nAu81j7dM",
+    "source_sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7",
+    "target_digest": "58ce0b7fede55b3ae3f92d43c071c9c71c9f5b5b763c1fdb8c726f380ede946b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joonwoo Bae",
+      "Anindita Bera",
+      "Dariusz Chruściński",
+      "Beatrix C. Hiesmayr",
+      "Daniel McNulty"
+    ],
+    "locator": "Section VIII, opening paragraph on page 7 of the second arXiv version, immediately before the three-basis examples. Section II gives the witness.",
+    "path": "README.md",
+    "prior_credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty posed the question in Section VIII and proved detection for one extendible triple and one unextendible triple in Proposition 2. 第八节由这五位作者提出此问。他们在命题 2 中证明了一个可延拓三基族和一个不可延拓三基族均可用于检测。",
+    "revision": "5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
+    "sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7"
+  },
+  "source_digest": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7",
+  "sources": {
+    "README.md": {
+      "sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let positiveSemidefinite := fun\n      (A : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) =>\n    Matrix.conjTranspose A = A ∧\n      ∀ v : Fin 4 × Fin 4 → ℂ,\n        0 ≤ (Finset.sum Finset.univ (fun p =>\n          Finset.sum Finset.univ (fun q => star (v p) * A p q * v q))).re\n  let partialTranspose := fun\n      (A : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) =>\n    (fun p q => A (p.1, q.2) (q.1, p.2) :\n      Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ)\n  let witness := fun (bases : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ) (s : Fin 4) =>\n    let shifted := Finset.sum Finset.univ (fun i : Fin 4 =>\n      Matrix.single (i, i + s) (i, i + s) (1 : ℂ))\n    let unshifted := Finset.sum\n      ((Finset.univ : Finset (Fin 3)).filter (fun a => a ≠ 0)) (fun a =>\n        Finset.sum Finset.univ (fun i : Fin 4 =>\n          let column := fun x : Fin 4 => bases a x i\n          let projector := Matrix.vecMulVec column (star column)\n          Matrix.kronecker projector (projector.map (star : ℂ → ℂ))))\n    (3 / 2 : ℂ) • (1 : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ) -\n      shifted - unshifted\n  ∀ bases : Fin 3 → Matrix (Fin 4) (Fin 4) ℂ,\n    (∀ a, bases a ∈ Matrix.unitaryGroup (Fin 4) ℂ) →\n    bases 0 = 1 →\n    (∀ a b : Fin 3, a ≠ b → ∀ i j : Fin 4,\n      ‖(Matrix.conjTranspose (bases a) * bases b) i j‖ ^ 2 = (1 / 4 : ℝ)) →\n    ∃ (s : Fin 4) (ρ : Matrix (Fin 4 × Fin 4) (Fin 4 × Fin 4) ℂ),\n      positiveSemidefinite ρ ∧ Matrix.trace ρ = (1 : ℂ) ∧\n      positiveSemidefinite (partialTranspose ρ) ∧\n      (Matrix.trace (witness bases s * ρ)).re < 0\n",
+    "state": "preparing",
+    "target_digest": "58ce0b7fede55b3ae3f92d43c071c9c71c9f5b5b763c1fdb8c726f380ede946b"
+  },
+  "target_id": "proposition"
+}

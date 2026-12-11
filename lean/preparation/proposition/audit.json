@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The shift ranges over all residue classes of four. The examples at shift one leave the shift for an arbitrary triple to be chosen.",
+      "clause": "every-triple-and-existence",
+      "conclusion": "The consequent requires one residue and one trace-one positive semidefinite matrix with positive semidefinite partial transpose and strictly negative witness expectation.",
+      "definitions": "Each matrix supplies four ordered columns and the three matrices have basis labels zero through two.",
+      "dependencies": "The outer quantifiers use the family and witness of Section II and the detection direction of Equations 1 and 3.",
+      "hypotheses": "The antecedents require unitarity for each basis, the identity at basis zero, and unbiasedness across all distinct bases.",
+      "nonvacuity": "The paper’s explicit extendible and unextendible triples in Equations 42 through 44 give admissible inputs.",
+      "quantifiers": "All triples are quantified before the hypotheses. The shift and the density matrix are existentially chosen for each admitted triple.",
+      "scope_and_credit": "The five paper authors ask this universal question in the opening paragraph of Section VIII on page seven. Their Conjecture 1 concerns an independent minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the two basis labels are constrained to be distinct. Equal column indices in different bases are included in the unbiasedness condition.",
+      "clause": "basis-and-unbiasedness",
+      "conclusion": "The modulus squared of every cross-basis inner product is exactly one quarter, the reciprocal of the local dimension.",
+      "definitions": "A basis matrix lists its basis vectors as columns. The corresponding entry of the adjoint of the first matrix times the second is their inner product.",
+      "dependencies": "The pairwise squared-overlap condition is defined in Section I on page two. Section II specifies the canonical basis and column labels.",
+      "hypotheses": "Unitarity of a square complex matrix is equivalent to orthonormality of its columns. Basis zero is fixed to the identity matrix.",
+      "nonvacuity": "Both triples in Equations 42 through 44 satisfy these hypotheses with the canonical basis in the first slot.",
+      "quantifiers": "For every basis, unitarity is required. For every distinct pair of bases, both column indices independently range over the four choices.",
+      "scope_and_credit": "These are the authors’ conditions for three mutually unbiased bases in local dimension four. Both extension types occur.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modular addition shifts the second computational index, including wraparound at four. Shift zero gives corresponding computational indices.",
+      "clause": "shifted-partially-transposed-witness",
+      "conclusion": "The sixteen-dimensional identity has coefficient three halves. Both the computational sum and the other-basis sum are subtracted.",
+      "definitions": "A rank-one projector is the column times its conjugate transpose. The Kronecker product pairs it with its entrywise conjugate in the second factor.",
+      "dependencies": "Section II defines the two correlators and Equation 4. Partial transpose leaves the identity fixed and transposes the second projector, which equals its conjugate by Hermiticity.",
+      "hypotheses": "The standard computational projectors are real diagonal. Consequently their second-factor transposes leave their diagonal positions unchanged.",
+      "nonvacuity": "The paper uses the same operator for the settings of Equations 42 through 45, where shift one gives actual witnesses.",
+      "quantifiers": "For each chosen shift the computational sum uses all four labels, and the second sum uses both nonzero basis labels and all four columns.",
+      "scope_and_credit": "The witness is the partial transpose of the specific shifted operator in the paper. Proposition 2 selects shift one for its two listed inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A quadratic form can vanish. This includes the zero vector as a test and allows positive semidefinite matrices with a kernel.",
+      "clause": "hermitian-positive-semidefinite-matrices",
+      "conclusion": "Requiring every tested scalar to be nonnegative characterizes the positive semidefinite order used for both the state and its partial transpose.",
+      "definitions": "Adjoint equality imposes Hermiticity, and the real part of the scalar sum is the usual quadratic form of that Hermitian matrix.",
+      "dependencies": "The matrix positivity condition is the one used for PPT in Sections I and VIII. Lean expands the Hermitian quadratic form explicitly.",
+      "hypotheses": "The two product-index sums include every row and column. The first vector entry of each summand is complex conjugated.",
+      "nonvacuity": "The normalized identity on the product space is a feasible density matrix whose partial transpose is positive semidefinite.",
+      "quantifiers": "For each candidate matrix, the definition tests its quadratic form on every complex vector on the two local indices.",
+      "scope_and_credit": "The clause identifies the order on complex matrices in the paper, which is spectral positivity for a Hermitian matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density matrices remain eligible. Trace one excludes the zero matrix even though it is positive semidefinite.",
+      "clause": "unit-trace-density",
+      "conclusion": "The trace equals the complex scalar one exactly. By Hermiticity the trace is real, as for the usual unit-trace convention.",
+      "definitions": "The density matrix is an operator on the product of two four-dimensional complex spaces, represented by pairs of local indices.",
+      "dependencies": "The density-matrix convention is used in Section I. The appendix gives explicit normalized PPT states in Equations 47 and 49.",
+      "hypotheses": "The trace condition is conjoined with positive semidefiniteness of the state, which includes Hermiticity.",
+      "nonvacuity": "The normalized identity has sixteen equal diagonal entries summing to one, so the normalization admits states.",
+      "quantifiers": "The state is chosen together with the shift after the triple is fixed, and its trace equation is part of the same existential conclusion.",
+      "scope_and_credit": "The target quantifies over general density matrices. The two particular state families are used only for Proposition 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry rule is defined for every pair of indices, including equal second indices. Such entries are unchanged by the swap.",
+      "clause": "second-subsystem-partial-transpose",
+      "conclusion": "The resulting matrix on the same product space must be positive semidefinite as required in the final conjunction.",
+      "definitions": "The row and column first components retain their positions. The second row index and second column index are exchanged.",
+      "dependencies": "Sections I and II specify positivity under partial transpose and the canonical basis convention. The term at line thirty-two applies the predicate.",
+      "hypotheses": "The transpose is computed in the computational basis on the second subsystem, with no entrywise conjugation of the state in this operation.",
+      "nonvacuity": "The normalized identity is fixed by the swap and the appendix constructs PPT states exhibiting the witness inequality for its specific triples.",
+      "quantifiers": "For every row and column pair the same entry rule swaps their second components, and the PPT predicate tests that transpose of the chosen state.",
+      "scope_and_credit": "This is the partial transpose used to express PPT in the paper. The second-factor conjugation in the witness follows from transposing a Hermitian projector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Expectation zero does not certify entanglement. A singular state is allowed when its expectation is strictly negative and its transpose is positive semidefinite.",
+      "clause": "strict-negative-expectation",
+      "conclusion": "Strict negativity is the detection direction. Equation 3 bounds the correlator on separable states, giving nonnegative witness expectation for them.",
+      "definitions": "The expectation is the trace of the witness times the density matrix. Its real part is its value since both factors are Hermitian and trace is cyclic.",
+      "dependencies": "Equation 1 gives the witness sign convention and Equations 3 and 4 give the separable-state bound. The Lean goal encodes the existence of a certificate.",
+      "hypotheses": "The state must have positive semidefinite partial transpose as well as being a positive semidefinite trace-one matrix.",
+      "nonvacuity": "Proposition 2 gives strictly negative expectations for particular PPT states, with its positive parameters below one.",
+      "quantifiers": "The two positivity conditions, normalization and the negative expectation refer to the same state and the same chosen shift for each triple.",
+      "scope_and_credit": "The authors give two particular witnesses in Proposition 2. The page-seven question asks for a certificate for every admissible triple.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2b06f5bc53de8f48835817db72143dd7fc639e6d6a62acd7bb28b556bc91a44",
+  "repository": "lean4human/L4H-20261211-020154-92D0-AllMUBTriplesDetectBoundEntanglementInDimensionFour",
+  "reviewer_operation": "site-review-Sb8VaOmLFkoVUCeeDyCroLjoWySfVs5347nAu81j7dM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section VIII announces detecting examples in dimension four and explicitly asks whether all triples suffice. Section I and Section II supply the orthonormal-basis, unbiasedness, computational-basis, cyclic-shift and partial-transpose conventions. Equations 2 through 4 give the shifted operator and the nonnegative expectation on separable states. The target quantifies over every admissible triple and requires an individual shift and density matrix with positive partial transpose and strictly negative witness expectation. The examples of Proposition 2 establish nonvacuity and do not settle the universal statement. Theorem 1 requires strictly more than three bases at dimension four. Conjecture 1 describes a minimum over basis counts in powers of two and is a separate question. The source attributes both questions and the two examples to the five paper authors.",
+  "source_digest": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7",
+  "target_id": "proposition"
+}
