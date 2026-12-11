@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020154-92D0-AllMUBTriplesDetectBoundEntanglementInDimensionFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every triple $\\mathcal M_3=(B_0,B_1,B_2)$ of pairwise mutually unbiased orthonormal bases of $\\mathbb C^4$, with $B_0$ the computational basis as in the paper, does there exist a shift $s\\in\\mathbb Z/4\\mathbb Z$ and a density matrix $\\rho$ on $\\mathbb C^4\\otimes\\mathbb C^4$ such that\n$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{and}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\nHere $\\Gamma$ is partial transposition on the second subsystem. The paper's separable-state bound implies that a state detected in this way is entangled.",
+          "title": "Can every triple of mutually unbiased bases in dimension four detect bound entanglement?",
+          "value": "Universal detection at this threshold would establish that every admissible triple in local dimension four can detect a positive-partial-transpose entangled state by a suitable cyclic shift. It would complete the dimension-four question left by the two examples in Proposition 2."
+        },
+        "zh": {
+          "statement": "按照原文的约定，令 $B_0$ 为计算基。对 $\\mathbb C^4$ 中每一组三个两两相互无偏的标准正交基 $\\mathcal M_3=(B_0,B_1,B_2)$，是否都存在移位 $s\\in\\mathbb Z/4\\mathbb Z$ 和 $\\mathbb C^4\\otimes\\mathbb C^4$ 上的密度矩阵 $\\rho$，使得\n$$\n\\rho^\\Gamma\\succeq 0\n\\qquad\\text{且}\\qquad\n\\operatorname{tr}\\bigl(W^\\Gamma(\\mathcal M_3,s)\\rho\\bigr)<0?\n$$\n这里 $\\Gamma$ 表示对第二个子系统作部分转置。由原文给出的可分态界，这样检出的态必为纠缠态。",
+          "title": "四维空间中的每组三个相互无偏基都能检测束缚纠缠吗？",
+          "value": "本题考察在局部维数四时，是否每组三个两两相互无偏基都能通过适当的循环移位检测某个部分转置正半定纠缠态。命题 2 给出可延拓与不可延拓各一例，作者进一步询问这一检测能力是否覆盖全部三基族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joonwoo Bae",
+          "Anindita Bera",
+          "Dariusz Chruściński",
+          "Beatrix C. Hiesmayr",
+          "Daniel McNulty"
+        ],
+        "locator": "Section VIII, opening paragraph on page 7 of the second arXiv version, immediately before the three-basis examples. Section II gives the witness.",
+        "path": "README.md",
+        "prior_credit": "Bae, Bera, Chruściński, Hiesmayr and McNulty posed the question in Section VIII and proved detection for one extendible triple and one unextendible triple in Proposition 2. 第八节由这五位作者提出此问。他们在命题 2 中证明了一个可延拓三基族和一个不可延拓三基族均可用于检测。",
+        "revision": "5a5ba71fc5fd19e69e6bdff76f47ed0dde346492",
+        "sha256": "044885bd92629577fd6defad68a29e27a3a1d76a7c9af7c7d270f7c41de7a6e7"
+      },
+      "state": "preparing",
+      "target_digest": "58ce0b7fede55b3ae3f92d43c071c9c71c9f5b5b763c1fdb8c726f380ede946b"
+    }
+  }
 }
